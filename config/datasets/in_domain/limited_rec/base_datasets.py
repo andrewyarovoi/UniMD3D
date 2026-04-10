@@ -1,0 +1,5 @@
+from UniMD3D.config.datasets.individual.s3dis.default import s3dis_train_dataset
+from UniMD3D.config.datasets.individual.structured3d.default import structured3d_train_dataset
+from UniMD3D.config.datasets.individual.matterport3d.default import matterport3d_train_dataset
+from UniMD3D.config.datasets.individual.scannetpp.default import scannetpp_train_dataset
+from UniMD3D.config.datasets.individual.scannet_20.default import scannet_20_val_dataset

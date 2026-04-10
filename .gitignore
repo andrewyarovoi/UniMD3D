@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+*.env
+
+# VS Code
+.vscode/
+.agents/
+
+# PyTorch / ML
+*.pth
+*.pt
+*.ckpt
+runs/
+checkpoints/
+logs/
+
+# Data / temp
+data/
+tmp/
+*.zip
+*.tar
+*.npy
+*.npz
+
+# AevaScenes signed URLs (to prevent accidental sharing of download links)
+preprocessing/aevascenes/signed_urls.txt
+
+# Any build folders
+*build/
+results/
+results

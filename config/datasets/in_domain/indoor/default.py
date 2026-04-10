@@ -1,0 +1,3 @@
+from UniMD3D.config.datasets.individual.scannet_20.default import scannet_20_train_dataset, scannet_20_val_dataset
+from UniMD3D.config.datasets.individual.s3dis.default import s3dis_train_dataset, s3dis_val_dataset
+from UniMD3D.config.datasets.individual.structured3d.default import structured3d_train_dataset, structured3d_val_dataset

@@ -1,0 +1,18 @@
+name: preprocess_unimd3d
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - numpy=1.21
+  - pandas
+  - scipy
+  - matplotlib
+  - tqdm
+  - open3d
+  - pip
+  - pip:
+      - tensorflow==2.13.0
+      - waymo-open-dataset-tf-2-12-0
+      - protobuf==3.20.*
+      - typing_extensions>=4.5.0
+      - dash>=2.16.0

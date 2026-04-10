@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "UniMD3D"
+version = "0.1.0"
+
+[tool.setuptools]
+packages = ["UniMD3D"]
+package-dir = {"UniMD3D" = "."}

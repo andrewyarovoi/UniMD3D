@@ -1,0 +1,6 @@
+from UniMD3D.config.datasets.individual.scannet_20.default import scannet_20_train_dataset, scannet_20_val_dataset
+from UniMD3D.config.datasets.individual.s3dis.default import s3dis_train_dataset, s3dis_val_dataset
+from UniMD3D.config.datasets.individual.structured3d.default import structured3d_train_dataset, structured3d_val_dataset
+from UniMD3D.config.datasets.individual.nuscenes.default import nuscenes_train_dataset, nuscenes_val_dataset
+from UniMD3D.config.datasets.individual.semantic_kitti.default import semantic_kitti_train_dataset, semantic_kitti_val_dataset
+from UniMD3D.config.datasets.individual.waymo.default import waymo_train_dataset, waymo_val_dataset

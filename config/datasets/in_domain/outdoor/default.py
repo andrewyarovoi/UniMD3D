@@ -1,0 +1,3 @@
+from UniMD3D.config.datasets.individual.nuscenes.default import nuscenes_train_dataset, nuscenes_val_dataset
+from UniMD3D.config.datasets.individual.semantic_kitti.default import semantic_kitti_train_dataset, semantic_kitti_val_dataset
+from UniMD3D.config.datasets.individual.waymo.default import waymo_train_dataset, waymo_val_dataset

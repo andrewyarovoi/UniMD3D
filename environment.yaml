@@ -1,0 +1,31 @@
+name: unimd3d
+channels:
+  - rapidsai
+  - pytorch
+  - conda-forge
+  - nvidia
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - pytorch-cuda=12.4
+  - cuml=24.12
+  - cuda-version=12.4
+  - cudnn
+  - numpy
+  - scipy
+  - matplotlib
+  - tqdm
+  - faiss-gpu
+  - intel-openmp
+  - mkl
+  - pip:
+      - pyvista
+      - ftfy
+      - regex
+      - ninja
+      - addict
+      - spconv-cu124
+      - timm
+      - tensorboard

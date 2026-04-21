@@ -4,8 +4,9 @@ This readme details how datasets are organized and how to add your own dataset f
 
 ## Folder Structure
 
-The datasets folder contains 3 subfolders: 
-- augmentations: contains all of the code for applying augmentations to point clouds and their fields
+This `datasets` subfolder contains 4 subfolders: 
+- core: contains the definitions for `BasePointCloudDataset` and `DatasetMetadata` which are inherited by all other datasets
+- augmentations: contains all of the code for applying augmentations to point clouds and their attributes
 - individual: contains Dataset objects and metadatas for each individual dataset
 - mixed: contains code for creating mixed datasets
 
@@ -30,7 +31,7 @@ Please see below for more details for how to implement each of these files and w
  The `dataset.py` specifies the internal logic for getting a sample. Each dataset must extend `BasePointCloudDataset` 
  and implement at minimum the two core functions:
  - `def __len__(self):` Returns the number of samples in the dataset.
- - `def _load_sample(self, idx: int) -> dict:` Retreives the sample as Dict[str, np.array]. Some things to keep in mind 
+ - `def _load_sample(self, idx: int) -> dict:` Retrieves the sample as Dict[str, np.array]. Some things to keep in mind 
     when implementing `_load_sample`: 
     - The return dict must contain the key `xyz` (which should be a np.array of shape [N, 3])
     - The return dict can contain many other field, but you must keep the names consistent between all datasets. The 
@@ -54,7 +55,7 @@ Please see below for more details for how to implement each of these files and w
             "xyz": xyz,             # shape: (N, 3)
             "color": color,         # shape: (N, 3)
             "intensity": intensity, # shape: (N, 3)
-            "label": label          # shape: (N, 1) or (1, 1)
+            "label": label,         # shape: (N, 1) or (1, 1)
             "box": box              # shape: (B, 11)
         }
         ```
@@ -63,7 +64,7 @@ Please see below for more details for how to implement each of these files and w
 
 ### metadata.py
 
-The `metadata.py` should be an instance of DatasetMetadata and specifies some basic properties of the dataset, allowing
+The `metadata.py` should be an instance of `DatasetMetadata` and specifies some basic properties of the dataset, allowing
 for context encoding and label mapping. The minimum required fields are:
 -   `name`: A human readable name for the dataset.
 -   `input_idx_to_name`: A dict(int, str) mapping class indices to class names. The class indices represent the labels 
@@ -72,8 +73,8 @@ is special and should be used for any class indices that should be ignored. The 
 `"ignored"` classes during preprocessing, so no further handling is needed. If a negative value is used as a class index
 in the dataset and you do not want it ignored, you will need to manually reassign all labels of that class to a positive
 class index in `_load_sample` and then add it to the `input_idx_to_name`.
--   `field_dims`: A dict(str, int) specifying the dimensions of each field. These the keys (field names) must match the 
-the outputs from `_load_sample` and the dimensions for a particular field must be consistent accross all datasets. Note 
+-   `field_dims`: A dict(str, int) specifying the dimensions of each field. These keys (field names) must match the 
+the outputs from `_load_sample` and the dimensions for a particular field must be consistent across all datasets. Note 
 that the `xyz` field does not need to be specified as it is implied.
 -   `scan_type`: A ScanType enum specifying if the dataset is 
     - `ScanType.SINGLE` (single-view): Each point cloud represents a single frame of a LiDAR or camera, with density 
@@ -114,4 +115,12 @@ EXAMPLE_METADATA = DatasetMetadata(
     task_type=[TaskType.SEGMENTATION, TaskType.DETECTION],
     detection_ignore_overide=[4] # e.g., ignore 'trailer' during detection training and evaluation
 )
-````
+```
+
+### Using Your New Dataset
+To train a new dataset, you need to configure two files:
+
+* **Dataset Config (`config/datasets/individual`):** Create a file to specify your augmentations. Use existing files like `config/datasets/individual/s3dis/default.py` as a template.
+* **Experiment Config (`config/experiments`):** Add your new dataset and your desired batch size to the `train_datasets_and_batch_sizes` parameter in your chosen training configuration (e.g., `config/experiments/in_domain/indoor/framework+ptv3-layer_norm.py`).
+
+You can now use `train.py` to train on your dataset. UniMD3D will automatically handle any varied attributes and differences in label spaces between datasets.
